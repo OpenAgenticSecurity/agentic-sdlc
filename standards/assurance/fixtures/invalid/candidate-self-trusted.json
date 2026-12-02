@@ -1,5 +1,5 @@
 {
-  "schema_version": "oas.assurance.claim.v0",
+  "schema_version": "openagenticsecurity.assurance.claim.v1",
   "subject": {
     "id": "example-agent",
     "revision": "test-fixture-v1",
