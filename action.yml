@@ -72,13 +72,13 @@ runs:
           true|false) ;;
           *) echo "audit-repo action error: fail-on-findings must be 'true' or 'false'" >&2; exit 1 ;;
         esac
-        case "$OAS_REQUIRE_COMPLETE_SCAN" in
+        case "${OAS_REQUIRE_COMPLETE_SCAN:-false}" in
           true|false) ;;
           *) echo "audit-repo action error: require-complete-scan must be 'true' or 'false'" >&2; exit 1 ;;
         esac
 
         args=("$OAS_TARGET" "--format" "$OAS_FORMAT")
-        if [ "$OAS_REQUIRE_COMPLETE_SCAN" = "true" ]; then
+        if [ "${OAS_REQUIRE_COMPLETE_SCAN:-false}" = "true" ]; then
           args+=("--require-complete-scan")
         fi
         if [ -n "$OAS_RULESET_FILE" ]; then
@@ -137,7 +137,7 @@ runs:
 
         if [ "$repo_rc" -eq 2 ] || [ "$diff_rc" -eq 2 ]; then
           # A requested complete-scan gate must not be bypassed by advisory FAIL handling.
-          if [ "$OAS_REQUIRE_COMPLETE_SCAN" = "true" ] && [ "$repo_rc" -eq 2 ]; then
+          if [ "${OAS_REQUIRE_COMPLETE_SCAN:-false}" = "true" ] && [ "$repo_rc" -eq 2 ]; then
             exit 2
           fi
           if [ "$OAS_FAIL_ON_FINDINGS" = "false" ]; then
