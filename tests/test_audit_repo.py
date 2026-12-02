@@ -530,3 +530,35 @@ def test_scan_coverage_cap_or_oversize_emits_oas_cov_01_and_prevents_false_pass(
     assert by_rule["OAS-COV-01"]["status"] == "WARN"
     # Incomplete scan coverage must NEVER produce derived_status == "PASS"
     assert report["derived_status"] == "PARTIAL"
+
+def test_require_complete_scan_fails_on_partial_but_preserves_advisory_mode(tmp_path: Path) -> None:
+    _write_clean_repo(tmp_path)
+    (tmp_path / "src/extra.py").write_text("x = 1\\n", encoding="utf-8")
+    (tmp_path / "src/big.js").write_text("export const big = '" + ("a" * 128) + "';\\n", encoding="utf-8")
+
+    strict = _run_audit(
+        str(tmp_path),
+        "--github-ruleset-file",
+        str(STRONG_RULESET),
+        "--max-files", "1",
+        "--max-file-bytes", "32",
+        "--require-complete-scan",
+        "--format", "json",
+        isolated=True,
+    )
+    assert strict.returncode == 2, strict.stdout + strict.stderr
+    report = json.loads(strict.stdout)
+    assert report["derived_status"] == "PARTIAL"
+    assert any(item["rule_id"] == "OAS-COV-01" for item in report["findings"])
+
+    advisory = _run_audit(
+        str(tmp_path),
+        "--github-ruleset-file",
+        str(STRONG_RULESET),
+        "--max-files", "1",
+        "--max-file-bytes", "32",
+        "--format", "json",
+        isolated=True,
+    )
+    assert advisory.returncode == 0, advisory.stdout + advisory.stderr
+    assert json.loads(advisory.stdout)["derived_status"] == "PARTIAL"
