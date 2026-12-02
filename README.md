@@ -108,6 +108,10 @@ make verify-all
 
 ---
 
+## Candidate Assurance Claim Interchange
+
+A bounded, **non-authoritative** JSON envelope for experiment-level cross-project evidence is available in [standards/assurance/](standards/assurance/README.md). Negative schema fixtures reject vacuous PASS, missing reasons and self-declared trusted candidate reports. Schema validity does not authenticate a reviewer, deployment or runtime effect.
+
 ## Three-Layer Defense
 
 ```text
