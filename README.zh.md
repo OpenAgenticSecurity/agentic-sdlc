@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Maturity: L0–L2 Spec & Scripts](https://img.shields.io/badge/Maturity-L0%E2%80%93L2%20Spec%20%26%20Scripts-emerald.svg)](MATURITY.zh.md)
 
-[English](README.md) | **中文** | [项目官网](https://openagenticsecurity.github.io/agentic-sdlc/)
+[English](README.md) | **中文** | [项目官网](https://openagenticsecurity.github.io/agentic-sdlc/) | [采用路径与质量维度](docs/adoption-and-quality.zh.md)
 
 **别让 Coding Agent 既当选手又当裁判。**
 
