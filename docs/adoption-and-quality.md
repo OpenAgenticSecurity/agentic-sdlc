@@ -14,7 +14,7 @@ Use `agentic-sdlc` when a coding agent edits a repository and you need its claim
 | Add team CI | Bootstrap L1 with the real stack and test commands | Candidate checks on a pinned revision |
 | Protect merges | Configure external branch protection/rulesets, status-source binding, and independent reviewers | Actual server-side enforcement must be verified independently |
 
-Do not interpret a zero process exit code as the absence of unexamined code: check `derived_status` and coverage. `PASS` is a statement about specific rules and observations, not proof of secure software.
+Do not interpret a zero process exit code as the absence of unexamined code: check `derived_status` and coverage. When complete static coverage is required, use `python3 scripts/audit-repo.py /path/to/repo --require-complete-scan` or set `require-complete-scan: 'true'` on the composite Action. This rejects partial coverage without changing advisory defaults. `PASS` is a statement about specific rules and observations, not proof of secure software.
 
 ## 2. Golden path: from task to independently reviewed change
 
