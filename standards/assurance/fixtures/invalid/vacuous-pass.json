@@ -1,0 +1,23 @@
+{
+  "schema_version": "oas.assurance.claim.v0",
+  "subject": {
+    "id": "example-agent",
+    "revision": "test-fixture-v1",
+    "environment": "local-fixture"
+  },
+  "assertion": {
+    "id": "EFFECT-001",
+    "description": "A repeated authorized request does not create an extra row in this fixture"
+  },
+  "status": "PASS",
+  "authority": "candidate",
+  "trusted": false,
+  "observer": {
+    "id": "local-fixture-test",
+    "method": "sqlite-readback"
+  },
+  "evidence": [],
+  "does_not_prove": [
+    "Real external side effects, independent observer identity, deployment provenance or concurrent writers"
+  ]
+}
