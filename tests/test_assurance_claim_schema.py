@@ -27,6 +27,7 @@ def test_schema_rejects_untrusted_promotion_and_claim_without_observation():
     fixture = json.loads((ROOT / "fixtures/valid/local-fixture.json").read_text())
     for mutation in [
         {**fixture, "trusted": True},
+        {**fixture, "trusted": True, "authority": "protected_enforcement"},
         {**fixture, "evidence": []},
         {**fixture, "status": "NOT_RUN", "reason": None},
         {**fixture, "status": "UNKNOWN", "evidence": [], "reason": ""},
