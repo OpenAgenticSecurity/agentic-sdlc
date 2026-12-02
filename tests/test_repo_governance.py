@@ -412,7 +412,7 @@ SCHEMA_ID_BASE = "https://openagenticsecurity.github.io/agentic-sdlc/schemas/"
 
 def test_wire_contract_identifiers_share_one_public_namespace() -> None:
     schemas = sorted((REPO / "standards").rglob("*.schema.json"))
-    assert len(schemas) == 2, [p.name for p in schemas]
+    assert len(schemas) == 3, [p.name for p in schemas]
     versions: set[str] = set()
     for schema_path in schemas:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))

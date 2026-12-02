@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Maturity: L0–L2 Spec & Scripts](https://img.shields.io/badge/Maturity-L0%E2%80%93L2%20Spec%20%26%20Scripts-emerald.svg)](MATURITY.md)
 
-**English** | [中文](README.zh.md) | [Project Site](https://openagenticsecurity.github.io/agentic-sdlc/)
+**English** | [中文](README.zh.md) | [Project Site](https://openagenticsecurity.github.io/agentic-sdlc/) | [Adoption & Quality Lanes](docs/adoption-and-quality.md)
 
 **Stop letting coding agents grade their own homework.**
 
@@ -107,6 +107,10 @@ make verify-all
 ```
 
 ---
+
+## Candidate Assurance Claim Interchange
+
+A bounded, **non-authoritative** JSON envelope for experiment-level cross-project evidence is available in [standards/assurance/](standards/assurance/README.md). Negative schema fixtures reject vacuous PASS, missing reasons and self-declared trusted candidate reports. Schema validity does not authenticate a reviewer, deployment or runtime effect.
 
 ## Three-Layer Defense
 

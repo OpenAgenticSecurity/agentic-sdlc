@@ -34,6 +34,10 @@ inputs:
     description: "Optional newline-separated 'RULE_ID: reason' waivers for audit-repo.py."
     required: false
     default: ""
+  require-complete-scan:
+    description: "Require full static source scan coverage, rejecting PARTIAL even without FAIL findings (true or false)."
+    required: false
+    default: "false"
   fail-on-findings:
     description: "Exit non-zero when FAIL findings are detected (true or false)."
     required: false
@@ -57,6 +61,7 @@ runs:
         OAS_DIFF_WAIVERS: ${{ inputs.diff-waivers }}
         OAS_REPO_WAIVERS: ${{ inputs.repo-waivers }}
         OAS_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+        OAS_REQUIRE_COMPLETE_SCAN: ${{ inputs.require-complete-scan }}
       run: |
         set -euo pipefail
         case "$OAS_FORMAT" in
@@ -67,8 +72,15 @@ runs:
           true|false) ;;
           *) echo "audit-repo action error: fail-on-findings must be 'true' or 'false'" >&2; exit 1 ;;
         esac
+        case "${OAS_REQUIRE_COMPLETE_SCAN:-false}" in
+          true|false) ;;
+          *) echo "audit-repo action error: require-complete-scan must be 'true' or 'false'" >&2; exit 1 ;;
+        esac
 
         args=("$OAS_TARGET" "--format" "$OAS_FORMAT")
+        if [ "${OAS_REQUIRE_COMPLETE_SCAN:-false}" = "true" ]; then
+          args+=("--require-complete-scan")
+        fi
         if [ -n "$OAS_RULESET_FILE" ]; then
           args+=("--github-ruleset-file" "$OAS_RULESET_FILE")
         fi
@@ -124,6 +136,10 @@ runs:
         fi
 
         if [ "$repo_rc" -eq 2 ] || [ "$diff_rc" -eq 2 ]; then
+          # A requested complete-scan gate must not be bypassed by advisory FAIL handling.
+          if [ "${OAS_REQUIRE_COMPLETE_SCAN:-false}" = "true" ] && [ "$repo_rc" -eq 2 ]; then
+            exit 2
+          fi
           if [ "$OAS_FAIL_ON_FINDINGS" = "false" ]; then
             echo "OpenAgenticSecurity candidate audit found FAIL items (advisory mode: fail-on-findings=false)." >&2
             exit 0

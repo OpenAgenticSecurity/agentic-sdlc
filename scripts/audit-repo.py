@@ -2370,6 +2370,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=MAX_PY_FILE_BYTES,
         help=f"Maximum bytes per source file before reporting OAS-COV-01 PARTIAL (default: {MAX_PY_FILE_BYTES}).",
     )
+    parser.add_argument(
+        "--require-complete-scan",
+        action="store_true",
+        help="Exit nonzero when the scanned source coverage is PARTIAL; advisory mode remains the default.",
+    )
     return parser
 
 
@@ -2413,6 +2418,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     counts = report["counts"]
     assert isinstance(counts, Mapping)
+    # A caller that explicitly requires complete coverage must not silently
+    # accept capped, oversized, unreadable or unparseable source files.
+    if args.require_complete_scan and any(
+        finding["rule_id"] in {"OAS-COV-01", "OAS-SVC-PARSE"}
+        for finding in report["findings"]
+    ):
+        return 2
     return 2 if int(counts["FAIL"]) > 0 else 0
 
 

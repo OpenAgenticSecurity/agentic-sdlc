@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Maturity: L0–L2 Spec & Scripts](https://img.shields.io/badge/Maturity-L0%E2%80%93L2%20Spec%20%26%20Scripts-emerald.svg)](MATURITY.zh.md)
 
-[English](README.md) | **中文** | [项目官网](https://openagenticsecurity.github.io/agentic-sdlc/)
+[English](README.md) | **中文** | [项目官网](https://openagenticsecurity.github.io/agentic-sdlc/) | [采用路径与质量维度](docs/adoption-and-quality.zh.md)
 
 **别让 Coding Agent 既当选手又当裁判。**
 
@@ -106,6 +106,10 @@ make verify-all
 ```
 
 ---
+
+## 候选 Assurance Claim 交换契约
+
+[standards/assurance/](standards/assurance/README.md) 提供面向跨项目实验的非权威 JSON 交换格式与负向测试，可拒绝无证据 PASS、缺少原因的 UNKNOWN 和候选结果自行声称可信。Schema 通过不等于观察者、部署或外部效果已得到认证。
 
 ## 三层防线
 
