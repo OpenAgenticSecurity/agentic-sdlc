@@ -14,7 +14,7 @@
 | 引入团队 CI | 使用真实技术栈、测试命令初始化 L1 | 针对精确修订版本的候选检查 |
 | 保护合并边界 | 配置外部 Branch Protection / Rulesets、Status Source 和独立审查 | 需要独立确认服务端真实生效 |
 
-不能把进程退出码为零解释成“所有代码均已检查且没有漏洞”：还要检查 `derived_status` 和覆盖范围。`PASS` 只针对被执行的规则与观察，不代表软件已经得到完整安全证明。
+不能把进程退出码为零解释成“所有代码均已检查且没有漏洞”：还要检查 `derived_status` 和覆盖范围。若明确要求完整静态覆盖，请运行 `python3 scripts/audit-repo.py /path/to/repo --require-complete-scan`，或为 Composite Action 设置 `require-complete-scan: 'true'`。这样不改变默认咨询模式，却可以拒绝覆盖不完整的检查。`PASS` 只针对被执行的规则与观察，不代表软件已经得到完整安全证明。
 
 ## 2. 黄金路径：从任务到独立审查的变更
 
