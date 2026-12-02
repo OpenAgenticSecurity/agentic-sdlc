@@ -107,6 +107,10 @@ make verify-all
 
 ---
 
+## 候选 Assurance Claim 交换契约
+
+[standards/assurance/](standards/assurance/README.md) 提供面向跨项目实验的非权威 JSON 交换格式与负向测试，可拒绝无证据 PASS、缺少原因的 UNKNOWN 和候选结果自行声称可信。Schema 通过不等于观察者、部署或外部效果已得到认证。
+
 ## 三层防线
 
 ```text
