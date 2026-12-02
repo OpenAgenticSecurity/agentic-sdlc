@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1] / "standards" / "assurance"
 
 
 def test_assurance_claim_interchange_schema_and_mutations():
-    schema = json.loads((ROOT / "schema/assurance-claim.v0.schema.json").read_text())
+    schema = json.loads((ROOT / "schema/assurance-claim.v1.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     good = sorted((ROOT / "fixtures/valid").glob("*.json"))
@@ -22,7 +22,7 @@ def test_assurance_claim_interchange_schema_and_mutations():
 
 
 def test_schema_rejects_untrusted_promotion_and_claim_without_observation():
-    schema = json.loads((ROOT / "schema/assurance-claim.v0.schema.json").read_text())
+    schema = json.loads((ROOT / "schema/assurance-claim.v1.schema.json").read_text())
     validator = Draft202012Validator(schema)
     fixture = json.loads((ROOT / "fixtures/valid/local-fixture.json").read_text())
     for mutation in [
