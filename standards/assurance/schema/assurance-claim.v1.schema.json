@@ -78,7 +78,8 @@
       ]
     },
     "trusted": {
-      "type": "boolean"
+      "const": false,
+      "description": "This interchange carries candidate evidence only. External trust promotion cannot be self-asserted."
     },
     "observer": {
       "type": "object",
@@ -152,25 +153,6 @@
         "properties": {
           "evidence": {
             "minItems": 1
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "authority": {
-            "const": "candidate"
-          }
-        },
-        "required": [
-          "authority"
-        ]
-      },
-      "then": {
-        "properties": {
-          "trusted": {
-            "const": false
           }
         }
       }
